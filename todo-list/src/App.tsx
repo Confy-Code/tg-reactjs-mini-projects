@@ -1,5 +1,11 @@
-export default function App() {
+import Header from "./components/Header"
+import Hero from "./components/Hero"
+
+export default function App(){
   return (
-    <h1>APP WILL GO HERE</h1>
+    <>
+      <Header />
+      <Hero />
+    </>
   )
 }
