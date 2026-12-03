@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 
+
 export default function Fetching() {
     const url_endpoint = "https://dummyjson.com/quotes/random"
 
