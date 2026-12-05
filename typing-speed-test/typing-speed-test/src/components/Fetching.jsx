@@ -9,6 +9,7 @@ export default function Fetching() {
     const [loading, setLoading] = useState(false)
     const [buttonClick, setButtonClick] = useState(false)
     const [textFinished, setTextFinished] = useState(false)
+    const [finishTime, setFinishTime] = useState(0)
 
     const [quote, setquote] = useState({
         "id": 0,
@@ -16,7 +17,8 @@ export default function Fetching() {
         "author": " "
     })
 
-    function finishText(){
+    function getTime(timer_){
+        setFinishTime(timer_)
         setTextFinished(true)
     }
 
@@ -36,9 +38,6 @@ export default function Fetching() {
                 "author": response_json.author
             })
 
-            console.log("=============================================")
-
-            console.log("State quote: ", quote)
             return await response.json()
         }
         catch(err){
@@ -71,12 +70,12 @@ export default function Fetching() {
                             <span className="font-bold">Author: </span><span>{quote.author}</span>
                             <span className="font-bold">Quote: </span><span>{quote.quote}</span>
                         </p>
-                        ) : "No Quote Available"
+                        ) : "Couldn't Load a quote! Try Again"
                     }
                 </div>
             </main>
 
-            {textFinished ?<ResultsPage /> : <UserInput quote={quote.quote} finishText={finishText}/> }
+            {textFinished ?<ResultsPage wordLength={quote.quote.length} timer={finishTime} /> : <UserInput quote={quote.quote} finishText={getTime}/> }
         </>
     )
 }

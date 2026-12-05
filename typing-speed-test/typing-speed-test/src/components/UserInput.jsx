@@ -12,7 +12,7 @@ export default function UserInput({ quote, finishText }) {
 
     let textFinished = false;
 
-    function handleKeyDown(e) {
+    function handleClick(e) {
         setClicked(true)
     }
 
@@ -47,22 +47,22 @@ export default function UserInput({ quote, finishText }) {
 
         textFinished = inputRef.current?.value.length == quote.length
         if (textFinished){
-            finishText()
+            finishText(timer)
         }
     }
 
-    // useEffect(() => {
-    //     if (!clicked) return; 
-    //     const intID = setInterval(() => {
-    //         setTimer(prev => prev + 1)
-    //     }, 1000)
+    useEffect(() => {
+        if (!clicked) return; 
+        const intID = setInterval(() => {
+            setTimer(prev => prev + 1)
+        }, 1000)
 
-    //     return(
-    //         function () {
-    //             clearInterval(intID)
-    //         }
-    //     )
-    // }, [clicked])
+        return(
+            function () {
+                clearInterval(intID)
+            }
+        )
+    }, [clicked])
 
     return (
         <>
@@ -71,11 +71,11 @@ export default function UserInput({ quote, finishText }) {
                 <input ref={inputRef} type="text" id="userInput" placeholder="Try to imitate the quote text here ..."
                 onKeyDown={updateCounterRef}
                 onChange={matchLetters}
-                onClick={handleKeyDown}
+                onClick={handleClick}
                 className={`${displayRed ? "text-green-600" : "text-black"} p-2 rounded-md bg-gray-300 hover:opacity-70 ml-4 w-1/2`}/>
             </label>
 
-            {/* <Timer timer={timer}/> */}
+            <Timer timer={timer}/>
 
             
             <div className="flex justify-center items-center gap-2"> 
